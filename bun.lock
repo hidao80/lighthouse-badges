@@ -69,7 +69,7 @@
 
     "@oxc-project/types": ["@oxc-project/types@0.156.0", "", {}, "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw=="],
 
-    "@paulirish/trace_engine": ["@paulirish/trace_engine@0.0.70", "", { "dependencies": { "third-party-web": "*" } }, "sha512-SRU889JvATSt1Xd2VYFhOVUPtcsHh/0zy09MQaCJX5eHta46/vGH4uPnnlivI3dvKXOS9xy8ZRlOaXdXt8qlAA=="],
+    "@paulirish/trace_engine": ["@paulirish/trace_engine@0.0.71", "", { "dependencies": { "third-party-web": "*" } }, "sha512-ZFpecFPFcPAVe730zApSMz/4HbMn74gRy/lbyyc3yaf67Hq4eEuNHzZtUmgSW+htgV+d+oClZ+ca0HuFewchBQ=="],
 
     "@puppeteer/browsers": ["@puppeteer/browsers@3.3.2", "", { "dependencies": { "modern-tar": "^0.8.7", "yargs": "^18.0.0" }, "peerDependencies": { "proxy-agent": ">=8.0.1", "yauzl": "^2.10.0 || ^3.4.0" }, "optionalPeers": ["proxy-agent", "yauzl"], "bin": { "browsers": "lib/main-cli.js" } }, "sha512-1rWoNCQQycUgZX0Wtn3yQBO58zxFaQa6DXMXLHZC4lNPpS5SJ1FDEzdl5iNf6d4TXERXdAl9j7aw1h8it8VqFA=="],
 
@@ -193,7 +193,7 @@
 
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
 
-    "devtools-protocol": ["devtools-protocol@0.0.1759784", "", {}, "sha512-OGBipRPaBdcYm7zF7eBL8ieUO1ulWx9TLnFR7VJDLPXTWRLPD/o9fv6klOkzK7TFo+77oFJz2/hAT2a4mmZzdQ=="],
+    "devtools-protocol": ["devtools-protocol@0.0.1766765", "", {}, "sha512-WSFivu4hU2A9JoLVD3xjGxP/uEqvj4LPx8bRworwGs+ciVcpHibtTAZ8kEigvxWvJ5Uc8uRIW7pKqUZGXNO8wQ=="],
 
     "dot-prop": ["dot-prop@10.2.0", "", { "dependencies": { "type-fest": "^5.0.0" } }, "sha512-BTJ9aZYL3vCfZlZOBLy9v8TUqWGQ0pzFnygKwFZt5udj6viBoFIBviKPUoZLDCPn1FoXffv6McQFDenrm5Krfw=="],
 
@@ -239,7 +239,7 @@
 
     "js-tokens": ["js-tokens@10.0.0", "", {}, "sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q=="],
 
-    "lighthouse": ["lighthouse@13.7.0", "", { "dependencies": { "@paulirish/trace_engine": "0.0.70", "axe-core": "4.14.1", "chrome-launcher": "^1.2.3", "configstore": "8.0.0", "csp_evaluator": "1.1.8", "debug": "4.4.3", "devtools-protocol": "0.0.1759784", "enquirer": "2.4.1", "http-link-header": "1.1.4", "intl-messageformat": "^12.1.5", "js-library-detector": "6.7.0", "lighthouse-stack-packs": "1.12.3", "puppeteer-core": "^26.0.0", "robots-parser": "3.0.1", "speedline-core": "1.4.3", "third-party-web": "^0.30.0", "tldts-icann": "^7.6.4", "yargs": "^18.2.0", "yargs-parser": "22.0.0" }, "bin": { "lighthouse": "cli/index.js", "smokehouse": "cli/test/smokehouse/frontends/smokehouse-bin.js", "chrome-debug": "core/scripts/manual-chrome-launcher.js" } }, "sha512-sJeSt+pgsL37ITLZLOex1JbgrbhAIo+ohfI135paBgM3dUAix6zMYMMcEhuJi0hGxj/nN7ODNZ7456gmXGWl2g=="],
+    "lighthouse": ["lighthouse@13.8.0", "", { "dependencies": { "@paulirish/trace_engine": "0.0.71", "axe-core": "4.14.1", "chrome-launcher": "^1.2.3", "configstore": "8.0.0", "csp_evaluator": "1.1.8", "debug": "4.4.3", "devtools-protocol": "0.0.1766765", "enquirer": "2.4.1", "http-link-header": "1.1.4", "intl-messageformat": "^12.1.5", "js-library-detector": "6.7.0", "lighthouse-stack-packs": "1.12.3", "puppeteer-core": "^26.1.0", "robots-parser": "3.0.1", "speedline-core": "1.4.3", "third-party-web": "^0.30.0", "tldts-icann": "^7.6.6", "yargs": "^18.2.0", "yargs-parser": "22.0.0" }, "bin": { "lighthouse": "cli/index.js", "smokehouse": "cli/test/smokehouse/frontends/smokehouse-bin.js", "chrome-debug": "core/scripts/manual-chrome-launcher.js" } }, "sha512-yd9dUvJBknPUZlFesuIy0HcZnEn8Vwt4GRVIUljnRUMq5fd5a/JvlLLP2wiLVvPJ1J9Od7EKuU57BaJ0g0bWcQ=="],
 
     "lighthouse-logger": ["lighthouse-logger@2.0.2", "", { "dependencies": { "debug": "^4.4.1", "marky": "^1.2.2" } }, "sha512-vWl2+u5jgOQuZR55Z1WM0XDdrJT6mzMP8zHUct7xTlWhuQs+eV0g+QL0RQdFjT54zVmbhLCP8vIVpy1wGn/gCg=="],
 
