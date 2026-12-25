@@ -14,7 +14,7 @@ config beyond a URL and an output-mode flag.
 - **Runtime/package manager**: Bun. Use `bun install`, `bun run <script>`, `bun add`, not npm/pnpm/yarn.
 - **Language**: TypeScript, compiled with `tsc` (not bundled). `type: module`, `NodeNext` module resolution — internal imports use explicit `.js` extensions (e.g. `from './types.js'`), Node builtins use the `node:` prefix (e.g. `node:fs`).
 - **Lint/format**: Biome (`biome.json`), not ESLint/Prettier. 2-space indent, single quotes — matches the existing source style.
-- **Test runner**: `vitest`, listed in `devDependencies`. Unit tests live under `tests/unit/`, one file per `src/` module, importing from `../../src/*.js` and mocking external deps (`chrome-launcher`, `lighthouse`, `node:fs`); `tests/integration/` drives `lighthouse-badges.ts` end to end, mocking only that same Chrome/Lighthouse boundary so the real `generateMarkdown`/`generateSvg` wiring runs. `bun run test` runs Vitest in watch mode; use `bun run test -- --run` for a single pass.
+- **Test runner**: `vitest`, listed in `devDependencies`. Unit tests live under `tests/unit/`, one file per `src/` module, importing from `../../src/*.js` and mocking external deps (`chrome-launcher`, `lighthouse`, `node:fs`); `tests/integration/` drives `lighthouse-badges.ts` end to end, mocking only that same Chrome/Lighthouse boundary so the real `generateMarkdown`/`generateSvg` wiring runs. `bun run test` runs a single pass; use `bun run test:watch` for watch mode.
 
 ## Build, lint, run
 
