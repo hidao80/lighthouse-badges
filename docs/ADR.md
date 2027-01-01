@@ -990,7 +990,8 @@ git.
 
 - **Status**: Accepted
 - **Date**: 2027-01-01
-- **Related commits**: not yet committed at the time of writing
+- **Related commits**: `4803fec` add zod, jscpd and knip, `610011f` validate
+  URL argument and Lighthouse scores with zod
 
 ### Context
 
@@ -1094,3 +1095,6 @@ result, whose category scores were used without any runtime check.
 | 2026-11-21 | `a9a3372` | Added ADR-0023–0025 and updates to ADR-0011/0020 (docs/ADR.md only) |
 | 2026-11-21 | `5cdfa4f` | Landing page: German, Development section, `main.min.js` removed ([ADR-0018](#adr-0018)) |
 | 2026-11-21 | `6c83e71` | Landing page: Pico CSS replaced by custom styles, SRI on multilanguagejs ([ADR-0018](#adr-0018)) |
+| 2027-01-01 | `4803fec` | Added `zod` (runtime) and `jscpd`/`knip` (dev) dependencies ([ADR-0026](#adr-0026)) |
+| 2027-01-01 | `610011f` | Validate URL argument and Lighthouse scores with zod ([ADR-0026](#adr-0026)) |
+| 2027-01-01 | `7ce0fd9` | Added ADR-0026, `AGENTS.md` dependency list updated (docs only) |

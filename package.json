@@ -21,6 +21,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "jscpd": "jscpd src/ tests/",
+    "knip": "knip",
     "start": "node ./bin/lighthouse-badges.js",
     "prepublishOnly": "bun run build",
     "act": "act -l",
@@ -60,6 +62,15 @@
     "knip": "^6.59.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "knip": {
+    "project": [
+      "src/**/*.ts",
+      "tests/**/*.ts"
+    ],
+    "ignoreBinaries": [
+      "act"
+    ]
   },
   "overrides": {
     "@opentelemetry/core": ">=2.8.0",
