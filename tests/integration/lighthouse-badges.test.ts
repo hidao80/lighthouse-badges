@@ -1,32 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-const launchMock = vi.fn();
-const lighthouseMock = vi.fn();
-const mkdtempSyncMock = vi.fn();
-const rmSyncMock = vi.fn();
-const killMock = vi.fn().mockResolvedValue(undefined);
-const existsSyncMock = vi.fn().mockReturnValue(false);
-
-vi.mock('chrome-launcher', () => ({
-  launch: (...args: unknown[]) => launchMock(...args),
-}));
-
-vi.mock('lighthouse', () => ({
-  default: (...args: unknown[]) => lighthouseMock(...args),
-}));
-
-vi.mock('node:fs', () => ({
-  mkdtempSync: (...args: unknown[]) => mkdtempSyncMock(...args),
-  rmSync: (...args: unknown[]) => rmSyncMock(...args),
-  existsSync: (...args: unknown[]) => existsSyncMock(...args),
-}));
-
-const sampleCategories = {
-  performance: { score: 0.954 },
-  accessibility: { score: 1 },
-  'best-practices': { score: 0.916 },
-  seo: { score: 0.5 },
-};
+import {
+  killMock,
+  launchMock,
+  lighthouseMock,
+  mkdtempSyncMock,
+  sampleCategories,
+  sampleScores,
+} from '../helpers/lighthouse-mocks.js';
 
 /**
  * Run the CLI entry point with the given argv, letting the real
@@ -82,12 +62,7 @@ describe('lighthouse-badges CLI (integration)', () => {
     const { logSpy } = await runCli(['https://example.com', '--json']);
 
     const output = logSpy.mock.calls.at(0)?.[0] as string;
-    expect(JSON.parse(output)).toEqual({
-      performance: 95,
-      accessibility: 100,
-      bestPractices: 92,
-      seo: 50,
-    });
+    expect(JSON.parse(output)).toEqual(sampleScores);
   });
 
   it('renders an SVG donut chart for -s/--svg', async () => {

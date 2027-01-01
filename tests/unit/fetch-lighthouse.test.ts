@@ -1,30 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-const launchMock = vi.fn();
-const lighthouseMock = vi.fn();
-const mkdtempSyncMock = vi.fn();
-const rmSyncMock = vi.fn();
-const existsSyncMock = vi.fn().mockReturnValue(false);
-
-vi.mock('chrome-launcher', () => ({
-  launch: (...args: unknown[]) => launchMock(...args),
-}));
-
-vi.mock('lighthouse', () => ({
-  default: (...args: unknown[]) => lighthouseMock(...args),
-}));
-
-vi.mock('node:fs', () => ({
-  mkdtempSync: (...args: unknown[]) => mkdtempSyncMock(...args),
-  rmSync: (...args: unknown[]) => rmSyncMock(...args),
-  existsSync: (...args: unknown[]) => existsSyncMock(...args),
-}));
+import {
+  killMock,
+  launchMock,
+  lighthouseMock,
+  mkdtempSyncMock,
+  rmSyncMock,
+  sampleCategories,
+  sampleScores,
+} from '../helpers/lighthouse-mocks.js';
 
 const { fetchLighthouseScores } = await import('../../src/fetch-lighthouse.js');
 
 describe('fetchLighthouseScores', () => {
-  const killMock = vi.fn().mockResolvedValue(undefined);
-
   beforeEach(() => {
     mkdtempSyncMock.mockReturnValue('/tmp/.lighthouse-abc123');
     launchMock.mockResolvedValue({ port: 9222, kill: killMock });
@@ -35,25 +22,11 @@ describe('fetchLighthouseScores', () => {
   });
 
   it('rounds category scores to the nearest integer 0-100', async () => {
-    lighthouseMock.mockResolvedValue({
-      lhr: {
-        categories: {
-          performance: { score: 0.954 },
-          accessibility: { score: 1 },
-          'best-practices': { score: 0.916 },
-          seo: { score: 0.5 },
-        },
-      },
-    });
+    lighthouseMock.mockResolvedValue({ lhr: { categories: sampleCategories } });
 
     const scores = await fetchLighthouseScores('https://example.com');
 
-    expect(scores).toEqual({
-      performance: 95,
-      accessibility: 100,
-      bestPractices: 92,
-      seo: 50,
-    });
+    expect(scores).toEqual(sampleScores);
   });
 
   it('returns null for categories missing from the result', async () => {
@@ -74,23 +47,13 @@ describe('fetchLighthouseScores', () => {
   it('returns null for a category present but with a null score', async () => {
     lighthouseMock.mockResolvedValue({
       lhr: {
-        categories: {
-          performance: { score: null },
-          accessibility: { score: 1 },
-          'best-practices': { score: 0.916 },
-          seo: { score: 0.5 },
-        },
+        categories: { ...sampleCategories, performance: { score: null } },
       },
     });
 
     const scores = await fetchLighthouseScores('https://example.com');
 
-    expect(scores).toEqual({
-      performance: null,
-      accessibility: 100,
-      bestPractices: 92,
-      seo: 50,
-    });
+    expect(scores).toEqual({ ...sampleScores, performance: null });
   });
 
   it('throws when lighthouse returns no result', async () => {
@@ -156,25 +119,11 @@ describe('fetchLighthouseScores', () => {
 
   it('swallows a chrome.kill() rejection and still returns the scores', async () => {
     killMock.mockRejectedValueOnce(new Error('kill failed'));
-    lighthouseMock.mockResolvedValue({
-      lhr: {
-        categories: {
-          performance: { score: 0.954 },
-          accessibility: { score: 1 },
-          'best-practices': { score: 0.916 },
-          seo: { score: 0.5 },
-        },
-      },
-    });
+    lighthouseMock.mockResolvedValue({ lhr: { categories: sampleCategories } });
 
     const scores = await fetchLighthouseScores('https://example.com');
 
-    expect(scores).toEqual({
-      performance: 95,
-      accessibility: 100,
-      bestPractices: 92,
-      seo: 50,
-    });
+    expect(scores).toEqual(sampleScores);
     expect(rmSyncMock).toHaveBeenCalledWith('/tmp/.lighthouse-abc123', {
       recursive: true,
       force: true,
