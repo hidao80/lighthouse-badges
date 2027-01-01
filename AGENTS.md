@@ -43,8 +43,8 @@ keep `package.json#bin`, `package.json#scripts.start`, and the Dockerfile's
 
 ## Conventions
 
-- **No dependencies beyond what's declared.** This is a two-dependency CLI
-  (`chrome-launcher`, `lighthouse`). Don't add a framework, a bundler, or a
+- **No dependencies beyond what's declared.** This is a three-dependency CLI
+  (`chrome-launcher`, `lighthouse`, `zod`). Don't add a framework, a bundler, or a
   CLI-arg-parsing library for a tool that reads `argv[2]` and two flags.
 - **Output modes are closed and parallel.** `OutputMode` in `types.ts` is
   `'markdown' | 'json' | 'svg'`; each mode has exactly one renderer

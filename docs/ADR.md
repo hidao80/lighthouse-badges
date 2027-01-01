@@ -986,6 +986,43 @@ git.
 
 ---
 
+## ADR-0026: Validate external input with zod
+
+- **Status**: Accepted
+- **Date**: 2027-01-01
+- **Related commits**: not yet committed at the time of writing
+
+### Context
+
+Untrusted data enters the CLI at two points besides the option flags: the URL
+argument, checked by hand-written `new URL()` code, and the Lighthouse
+result, whose category scores were used without any runtime check.
+
+### Decision
+
+- Added `zod` as a direct dependency and put the schemas in
+  `src/schemas.ts`.
+- The URL argument must be an `http`/`https` URL (`urlSchema`).
+  `localhost` and IP addresses stay valid.
+- `lhr.categories` goes through `parseCategories`: each score must be a
+  number from 0 to 1. `null` and missing categories are still allowed and
+  render as `N/A`. Anything else throws a plain `Error` with a readable
+  message instead of a raw `ZodError`.
+- Option flags stay in `parse-mode.ts`, whose `KNOWN_FLAGS` table already
+  rejects unknown options.
+
+### Consequences
+
+- A malformed Lighthouse result fails with an explicit error instead of
+  producing a wrong badge.
+- URLs without `//`, such as `http:example.com`, were accepted before and
+  are now rejected.
+- The direct dependency list is now `chrome-launcher` + `lighthouse` +
+  `zod`; [ADR-0024](#adr-0024)'s description of a two-package list is now
+  historical.
+
+---
+
 ## Commit timeline (reference)
 
 | Date | Commit | Summary |
