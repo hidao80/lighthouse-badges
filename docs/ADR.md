@@ -1,7 +1,7 @@
 # Architecture Decision Record (ADR) — lighthouse-badges
 
-This document analyzes the `git log` history (127 commits, 2026-01-18 to
-2026-11-21) and reconstructs the project's major design decisions in ADR
+This document analyzes the `git log` history (170 commits, 2026-01-18 to
+2027-01-01) and reconstructs the project's major design decisions in ADR
 format.
 
 ---
@@ -1095,6 +1095,15 @@ result, whose category scores were used without any runtime check.
 | 2026-11-21 | `a9a3372` | Added ADR-0023–0025 and updates to ADR-0011/0020 (docs/ADR.md only) |
 | 2026-11-21 | `5cdfa4f` | Landing page: German, Development section, `main.min.js` removed ([ADR-0018](#adr-0018)) |
 | 2026-11-21 | `6c83e71` | Landing page: Pico CSS replaced by custom styles, SRI on multilanguagejs ([ADR-0018](#adr-0018)) |
+| 2026-11-21 | `de482e3` | Updated ADR.md for the German and Pico CSS landing page changes (docs/ADR.md only) |
+| 2026-11-21 | `95dd777`, `85613d0` | Landing page: copy button styling, Japanese wording |
+| 2026-11-21 – 2026-12-26 | `067a2b7` … `7946d83` | Routine Dependabot bumps (lighthouse 13.7.0, vitest, biome, `@types/node`, `mise-action` v5.6.2, etc.) |
+| 2026-12-26 | `4bb3225` | Dependency bumps (lighthouse 13.9.1, chrome-launcher 1.2.3, TypeScript 7.1.2, etc.) |
+| 2026-12-26 | `491b8e6` | `biome.json`: schema 2.6.12, explicit `linter` section removed |
+| 2026-12-26 | `537ba6e` | `test` runs once (`vitest run`); added `test:watch` |
+| 2026-12-26 | `e3ee857` | Rebuilt `bin/` source maps without `sourceRoot` |
+| 2026-12-26 | `22925d9` | Release 1.0.8 |
 | 2027-01-01 | `4803fec` | Added `zod` (runtime) and `jscpd`/`knip` (dev) dependencies ([ADR-0026](#adr-0026)) |
 | 2027-01-01 | `610011f` | Validate URL argument and Lighthouse scores with zod ([ADR-0026](#adr-0026)) |
 | 2027-01-01 | `7ce0fd9` | Added ADR-0026, `AGENTS.md` dependency list updated (docs only) |
+| 2027-01-01 | `8834237` | Added `jscpd`/`knip` scripts and knip config; commit hashes in ADR-0026 and the timeline |
