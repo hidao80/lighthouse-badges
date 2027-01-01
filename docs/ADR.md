@@ -1,6 +1,6 @@
 # Architecture Decision Record (ADR) — lighthouse-badges
 
-This document analyzes the `git log` history (170 commits, 2026-01-18 to
+This document analyzes the `git log` history (175 commits, 2026-01-18 to
 2027-01-01) and reconstructs the project's major design decisions in ADR
 format.
 
@@ -1024,6 +1024,46 @@ result, whose category scores were used without any runtime check.
 
 ---
 
+## ADR-0027: Check unused code and duplication in the lint workflow (knip / jscpd)
+
+- **Status**: Accepted
+- **Date**: 2027-01-01
+- **Related commits**: `4803fec` add zod, jscpd and knip, `8834237` add
+  `jscpd`/`knip` scripts, `d9d822d` run knip and jscpd in the lint workflow,
+  `2a3a463` disable knip's raw transfer in CI, `4aa6d1b` extract shared
+  Lighthouse mocks, `656e00c` fail jscpd when duplicates are found
+
+### Context
+
+`lint.yml` ran only Biome, so unused files, exports, and dependencies, as well
+as copy-pasted code, were not checked in CI.
+
+### Decision
+
+- Run `bun run knip` and `bun run jscpd` after `bun run lint` in `lint.yml`
+  instead of adding a workflow: both are static analysis, which
+  [ADR-0006](#adr-0006) assigns to that file.
+- Limit knip to `src/` and `tests/` and ignore the external `act` binary
+  (`package.json#knip`). Without this it reports the generated `bin/` files
+  and `docs/main.js` as unused.
+- Run jscpd on `src/` and `tests/` with `--exit-code`, so any duplicate fails
+  the job. The four existing duplicates, all in tests, were first moved to
+  `tests/helpers/lighthouse-mocks.ts`.
+- Set `KNIP_DISABLE_RAW_TRANSFER=1` for the knip step. The first CI run failed
+  on `ubuntu-slim` with `RangeError: Array buffer allocation failed` in
+  `oxc-parser`'s raw transfer, which allocates a very large buffer.
+
+### Consequences
+
+- Unused code and duplication, including duplication in tests, now block CI.
+  If that proves too strict for tests, jscpd's `--threshold` can allow a
+  maximum percentage instead.
+- The steps run in order, so a Biome or knip failure hides the later results.
+- New tests that mock Chrome or Lighthouse should reuse
+  `tests/helpers/lighthouse-mocks.ts` rather than copy the mocks.
+
+---
+
 ## Commit timeline (reference)
 
 | Date | Commit | Summary |
@@ -1107,3 +1147,8 @@ result, whose category scores were used without any runtime check.
 | 2027-01-01 | `610011f` | Validate URL argument and Lighthouse scores with zod ([ADR-0026](#adr-0026)) |
 | 2027-01-01 | `7ce0fd9` | Added ADR-0026, `AGENTS.md` dependency list updated (docs only) |
 | 2027-01-01 | `8834237` | Added `jscpd`/`knip` scripts and knip config; commit hashes in ADR-0026 and the timeline |
+| 2027-01-01 | `dde5660` | Commit timeline brought up to date (docs/ADR.md only) |
+| 2027-01-01 | `d9d822d` | `lint.yml`: run knip and jscpd ([ADR-0027](#adr-0027)) |
+| 2027-01-01 | `2a3a463` | `lint.yml`: `KNIP_DISABLE_RAW_TRANSFER=1` for knip ([ADR-0027](#adr-0027)) |
+| 2027-01-01 | `4aa6d1b` | Shared Lighthouse mocks extracted to `tests/helpers/` ([ADR-0027](#adr-0027)) |
+| 2027-01-01 | `656e00c` | `jscpd` script fails on any duplicate (`--exit-code`) ([ADR-0027](#adr-0027)) |
