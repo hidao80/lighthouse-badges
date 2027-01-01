@@ -65,7 +65,7 @@ Output:
 
 Rendered:
 
-![Accessibility](https://img.shields.io/badge/Accessibility-94-brightgreen?style=flat-square)&emsp;![Best_Practices](https://img.shields.io/badge/Best_Practices-100-brightgreen?style=flat-square)&emsp;![Performance](https://img.shields.io/badge/Performance-93-brightgreen?style=flat-square)&emsp;![SEO](https://img.shields.io/badge/SEO-72-brightgreen?style=flat-square)
+![Accessibility](https://img.shields.io/badge/Accessibility-94-brightgreen?style=flat-square)&emsp;![Best_Practices](https://img.shields.io/badge/Best_Practices-100-brightgreen?style=flat-square)&emsp;![Performance](https://img.shields.io/badge/Performance-93-brightgreen?style=flat-square)&emsp;![SEO](https://img.shields.io/badge/SEO-72-yellow?style=flat-square)
 
 ### JSON Output
 
@@ -77,9 +77,9 @@ Output:
 
 ```json
 {
-  "performance": 100,
-  "accessibility": 100,
-  "bestPractices": 93,
+  "performance": 93,
+  "accessibility": 94,
+  "bestPractices": 100,
   "seo": 72
 }
 ```
@@ -125,20 +125,20 @@ Output:
     <g transform="translate(240, 0)">
       <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
       <circle cx="60" cy="60" r="16" fill="none" stroke="#0cce6b" stroke-width="8"
-        stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+        stroke-dasharray="100.53096491487338" stroke-dashoffset="7.037167544041131"
         stroke-linecap="round" transform="rotate(-90 60 60)" />
       <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#0cce6b">
-        90
+        93
       </text>
     </g>
 
 
     <g transform="translate(360, 0)">
       <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
-      <circle cx="60" cy="60" r="16" fill="none" stroke="#0cce6b" stroke-width="8"
-        stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+      <circle cx="60" cy="60" r="16" fill="none" stroke="#ffa400" stroke-width="8"
+        stroke-dasharray="100.53096491487338" stroke-dashoffset="28.14867017616455"
         stroke-linecap="round" transform="rotate(-90 60 60)" />
-      <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#0cce6b">
+      <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#ffa400">
         72
       </text>
     </g>
@@ -172,16 +172,16 @@ Rendered:
     <g transform="translate(240, 0)">
       <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
       <circle cx="60" cy="60" r="16" fill="none" stroke="#0cce6b" stroke-width="8"
-        stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+        stroke-dasharray="100.53096491487338" stroke-dashoffset="7.037167544041131"
         stroke-linecap="round" transform="rotate(-90 60 60)" />
       <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#0cce6b">
-        90
+        93
       </text>
     </g>
     <g transform="translate(360, 0)">
       <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
       <circle cx="60" cy="60" r="16" fill="none" stroke="#ffa400" stroke-width="8"
-        stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+        stroke-dasharray="100.53096491487338" stroke-dashoffset="28.14867017616455"
         stroke-linecap="round" transform="rotate(-90 60 60)" />
       <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#ffa400">
         72

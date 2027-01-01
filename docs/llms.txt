@@ -2,7 +2,7 @@
 
 > A CLI tool to generate Lighthouse score badges, JSON, or SVG donut charts using local Chrome and the Lighthouse npm package.
 
-lighthouse-badges runs Google Lighthouse audits against a given URL and outputs the results as Markdown badges (via shields.io), raw JSON, or self-contained SVG donut charts. It requires Node.js >= 22.19 and a local Google Chrome installation.
+lighthouse-badges runs Google Lighthouse audits against a given `http`/`https` URL (including `localhost`) and outputs the results as Markdown badges (via shields.io), raw JSON, or self-contained SVG donut charts. It requires Node.js >= 22.19 and a local Google Chrome installation.
 
 ## Usage
 
@@ -12,12 +12,18 @@ npx github:hidao80/lighthouse-badges <URL> [options]
 
 Options:
 - *(none)* / `-b`, `--badge`: Output Markdown badges (default)
-- `-j`, `--json`: Output JSON with `performance`, `accessibility`, `bestPractices`, `seo` scores
+- `-j`, `--json`: Output JSON with `performance`, `accessibility`, `bestPractices`, `seo` scores (0–100, or `null` if Lighthouse could not evaluate the category)
 - `-s`, `--svg`: Output an SVG string with donut charts for each score
 
-Badge colors: 90–100 green, 50–89 yellow, 0–49 red.
+Badge colors: 90–100 green, 50–89 yellow, 0–49 red, N/A (not evaluated) grey.
 
 ## Install
+
+```
+bun add -g @hidao/lighthouse-badges
+```
+
+Or with npm:
 
 ```
 npm install -g @hidao/lighthouse-badges
@@ -41,6 +47,8 @@ docker run lighthouse-badges <URL>
 - [Landing page](https://hidao80.github.io/lighthouse-badges/): overview, install, usage examples
 - [README](https://github.com/hidao80/lighthouse-badges/blob/main/README.md): full usage reference
 - [Source](https://github.com/hidao80/lighthouse-badges): TypeScript source, CLI entrypoint, Dockerfile
+- [AGENTS.md](https://github.com/hidao80/lighthouse-badges/blob/main/AGENTS.md): contributor guide (build, lint, test, conventions)
+- [ADR](https://github.com/hidao80/lighthouse-badges/blob/main/docs/ADR.md): reasoning behind the design decisions
 - [License](https://github.com/hidao80/lighthouse-badges/blob/main/LICENSE): MIT
 
 ## Optional

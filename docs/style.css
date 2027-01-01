@@ -83,6 +83,7 @@ table.colors td:first-child, table.colors th:first-child { width: 40%; }
 .score-green { color: #0cce6b; font-weight: bold; }
 .score-yellow { color: #ffa400; font-weight: bold; }
 .score-red { color: #ff4e42; font-weight: bold; }
+.score-unknown { color: #9e9e9e; font-weight: bold; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; list-style: none; margin: 0 auto; padding: 0; }
 .tech-list li { list-style: none; margin: 0; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.4; color: var(--text); background: var(--code-bg); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 1.1rem; font-size: 0.9rem; }
 footer.container { text-align: center; padding: 2rem 0; opacity: 0.75; }

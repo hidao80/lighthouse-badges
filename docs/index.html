@@ -34,7 +34,7 @@
   "description": "A CLI tool to generate Lighthouse score badges, JSON, or SVG using local Chrome and the Lighthouse npm package.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "1.0.7",
+  "softwareVersion": "1.0.8",
   "url": "https://hidao80.github.io/lighthouse-badges/",
   "downloadUrl": "https://www.npmjs.com/package/@hidao/lighthouse-badges",
   "license": "https://opensource.org/licenses/MIT",
@@ -171,12 +171,12 @@
     </h2>
     <p>
       <template type="language-group">
-        <span language="en">Pass a URL as the first argument. lighthouse-badges launches a local headless Chrome, runs a Lighthouse audit against it, and prints performance, accessibility, best-practices, and SEO scores in the format you choose.</span>
-        <span language="ja">第一引数にURLを渡すと、ローカルのヘッドレスChromeを起動してLighthouse監査を実行し、performance・accessibility・best-practices・SEOの各スコアを指定形式で出力します。</span>
-        <span language="zh">将 URL 作为第一个参数传入，lighthouse-badges 会启动本地无头 Chrome 运行 Lighthouse 审计，并以指定格式输出 performance、accessibility、best-practices、SEO 分数。</span>
-        <span language="es">Pasa una URL como primer argumento. lighthouse-badges lanza un Chrome headless local, ejecuta una auditoría Lighthouse y muestra las puntuaciones de performance, accessibility, best-practices y SEO en el formato elegido.</span>
-        <span language="ru">Передайте URL первым аргументом. lighthouse-badges запускает локальный headless Chrome, выполняет аудит Lighthouse и выводит оценки performance, accessibility, best-practices и SEO в выбранном формате.</span>
-        <span language="de">Übergib eine URL als erstes Argument. lighthouse-badges startet ein lokales Headless-Chrome, führt ein Lighthouse-Audit durch und gibt die Werte für performance, accessibility, best-practices und SEO im gewählten Format aus.</span>
+        <span language="en">Pass an http or https URL as the first argument. lighthouse-badges launches a local headless Chrome, runs a Lighthouse audit against it, and prints performance, accessibility, best-practices, and SEO scores in the format you choose.</span>
+        <span language="ja">第一引数にhttpまたはhttpsのURLを渡すと、ローカルのヘッドレスChromeを起動してLighthouse監査を実行し、performance・accessibility・best-practices・SEOの各スコアを指定形式で出力します。</span>
+        <span language="zh">将 http 或 https URL 作为第一个参数传入，lighthouse-badges 会启动本地无头 Chrome 运行 Lighthouse 审计，并以指定格式输出 performance、accessibility、best-practices、SEO 分数。</span>
+        <span language="es">Pasa una URL http o https como primer argumento. lighthouse-badges lanza un Chrome headless local, ejecuta una auditoría Lighthouse y muestra las puntuaciones de performance, accessibility, best-practices y SEO en el formato elegido.</span>
+        <span language="ru">Передайте URL с протоколом http или https первым аргументом. lighthouse-badges запускает локальный headless Chrome, выполняет аудит Lighthouse и выводит оценки performance, accessibility, best-practices и SEO в выбранном формате.</span>
+        <span language="de">Übergib eine http- oder https-URL als erstes Argument. lighthouse-badges startet ein lokales Headless-Chrome, führt ein Lighthouse-Audit durch und gibt die Werte für performance, accessibility, best-practices und SEO im gewählten Format aus.</span>
       </template>
     </p>
     <div class="code-row">
@@ -347,9 +347,9 @@
       </button>
     </div>
     <pre><code>{
-  "performance": 100,
-  "accessibility": 100,
-  "bestPractices": 93,
+  "performance": 93,
+  "accessibility": 94,
+  "bestPractices": 100,
   "seo": 72
 }</code></pre>
 
@@ -380,7 +380,7 @@
         <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </button>
     </div>
-    <svg width="480" height="120" viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lighthouse score donut charts: 94, 100, 90, 72">
+    <svg width="480" height="120" viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lighthouse score donut charts: 94, 100, 93, 72">
       <g transform="translate(0, 0)">
         <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
         <circle cx="60" cy="60" r="16" fill="none" stroke="#0cce6b" stroke-width="8"
@@ -398,14 +398,14 @@
       <g transform="translate(240, 0)">
         <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
         <circle cx="60" cy="60" r="16" fill="none" stroke="#0cce6b" stroke-width="8"
-          stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+          stroke-dasharray="100.53096491487338" stroke-dashoffset="7.037167544041131"
           stroke-linecap="round" transform="rotate(-90 60 60)" />
-        <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#0cce6b">90</text>
+        <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#0cce6b">93</text>
       </g>
       <g transform="translate(360, 0)">
         <circle cx="60" cy="60" r="16" fill="none" stroke="#e0e0e0" stroke-width="8" transform="rotate(-90 60 60)" />
         <circle cx="60" cy="60" r="16" fill="none" stroke="#ffa400" stroke-width="8"
-          stroke-dasharray="100.53096491487338" stroke-dashoffset="10.053096491487336"
+          stroke-dasharray="100.53096491487338" stroke-dashoffset="28.14867017616455"
           stroke-linecap="round" transform="rotate(-90 60 60)" />
         <text x="60" y="70" text-anchor="middle" font-size="22" font-family="Arial" fill="#ffa400">72</text>
       </g>
@@ -485,6 +485,25 @@
             <span language="es">Rojo</span>
             <span language="ru">Красный</span>
             <span language="de">Rot</span>
+          </template>
+        </td></tr>
+        <tr><td>
+          <template type="language-group">
+            <span language="en">N/A (not evaluated)</span>
+            <span language="ja">N/A（評価不能）</span>
+            <span language="zh">N/A（未评估）</span>
+            <span language="es">N/A (no evaluado)</span>
+            <span language="ru">N/A (не оценено)</span>
+            <span language="de">N/A (nicht bewertet)</span>
+          </template>
+        </td><td class="score-unknown">
+          <template type="language-group">
+            <span language="en">Grey</span>
+            <span language="ja">グレー</span>
+            <span language="zh">灰色</span>
+            <span language="es">Gris</span>
+            <span language="ru">Серый</span>
+            <span language="de">Grau</span>
           </template>
         </td></tr>
       </tbody>
@@ -584,7 +603,10 @@ mise install</code></pre>
     <div class="code-row">
       <pre><code>bun install
 bun run build
-bun run lint</code></pre>
+bun run lint
+bun run test
+bun run knip
+bun run jscpd</code></pre>
       <button class="copy-btn outline secondary" type="button" aria-label="Copy command">
         <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -618,10 +640,13 @@ bun run lint</code></pre>
       <li>Node.js</li>
       <li>Lighthouse</li>
       <li>chrome-launcher</li>
+      <li>Zod</li>
       <li>Bun</li>
       <li>mise</li>
       <li>Biome</li>
       <li>Vitest</li>
+      <li>Knip</li>
+      <li>jscpd</li>
       <li>Docker</li>
       <li>GitHub Actions</li>
       <li>MIT License</li>
