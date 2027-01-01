@@ -116,6 +116,15 @@ describe('lighthouse-badges CLI (integration)', () => {
     expect(exitSpy).toHaveBeenCalledWith(1);
   });
 
+  it('exits with an error for a non-http(s) URL', async () => {
+    const { errorSpy, exitSpy } = await runCli(['ftp://example.com']);
+
+    expect(errorSpy).toHaveBeenCalledWith(
+      'Error: URL must use the http or https scheme',
+    );
+    expect(exitSpy).toHaveBeenCalledWith(1);
+  });
+
   it('exits with an error for an unrecognized option', async () => {
     const { errorSpy, exitSpy } = await runCli([
       'https://example.com',

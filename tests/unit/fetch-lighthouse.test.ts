@@ -109,6 +109,19 @@ describe('fetchLighthouseScores', () => {
     });
   });
 
+  it('rejects a malformed score and still cleans up', async () => {
+    lighthouseMock.mockResolvedValue({
+      lhr: { categories: { performance: { score: 1.5 } } },
+    });
+
+    const promise = fetchLighthouseScores('https://example.com');
+
+    await expect(promise).rejects.toThrow('Unexpected Lighthouse result');
+
+    expect(killMock).toHaveBeenCalledTimes(1);
+    expect(rmSyncMock).toHaveBeenCalledTimes(1);
+  });
+
   it('always kills chrome and removes the temp user data dir', async () => {
     lighthouseMock.mockResolvedValue({
       lhr: { categories: {} },

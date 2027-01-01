@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
+import { parseCategories } from './schemas.js';
 import type { LighthouseScores } from './types.js';
 
 // Chrome's own sandbox needs privileges that most container runtimes deny;
@@ -64,7 +65,7 @@ export async function fetchLighthouseScores(
       throw new Error('Lighthouse failed to run');
     }
 
-    const categories = result.lhr.categories;
+    const categories = parseCategories(result.lhr.categories);
 
     return {
       performance: roundScore(categories.performance?.score),

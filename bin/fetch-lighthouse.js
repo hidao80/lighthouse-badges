@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
+import { parseCategories } from './schemas.js';
 // Chrome's own sandbox needs privileges that most container runtimes deny;
 // only drop it when we detect we're actually inside a container.
 function isRunningInContainer() {
@@ -49,7 +50,7 @@ export async function fetchLighthouseScores(url) {
         if (!result) {
             throw new Error('Lighthouse failed to run');
         }
-        const categories = result.lhr.categories;
+        const categories = parseCategories(result.lhr.categories);
         return {
             performance: roundScore(categories.performance?.score),
             accessibility: roundScore(categories.accessibility?.score),

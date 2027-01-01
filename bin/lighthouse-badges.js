@@ -3,21 +3,14 @@ import { fetchLighthouseScores } from './fetch-lighthouse.js';
 import { generateMarkdown } from './generate-markdown.js';
 import { generateSvg } from './generate-svg.js';
 import { parseMode } from './parse-mode.js';
+import { urlSchema } from './schemas.js';
 const args = process.argv.slice(2);
 const url = args[0];
 if (!url || url.startsWith('-')) {
     console.error('Usage: lighthouse-badges <URL> [--markdown|--json|--svg]');
     process.exit(1);
 }
-const isHttpUrl = (() => {
-    try {
-        return ['http:', 'https:'].includes(new URL(url).protocol);
-    }
-    catch {
-        return false;
-    }
-})();
-if (!isHttpUrl) {
+if (!urlSchema.safeParse(url).success) {
     console.error('Error: URL must use the http or https scheme');
     process.exit(1);
 }
